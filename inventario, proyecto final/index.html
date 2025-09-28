@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tienda de Computadoras (🖥️TechStore)</title>
+  <link rel="stylesheet" href="/style.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- estilo tienda -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand" href="#">🖥️ TechStore</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="#">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#formulario">Agregar Producto</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Contenedor principal -->
+  <div class="container mt-5">
+    <h1>Inventario de la Tienda de Computadoras (🖥️ TechStore)</h1>
+
+    <!-- formulario -->
+    <form id="formulario" class="mt-4">
+      <h2>Agregar nuevo producto</h2>
+      <div class="form-group">
+        <label for="codigo">Código:</label>
+        <input type="text" id="codigo" required>
+      </div>
+      <div class="form-group">
+        <label for="nombre">Nombre del artículo:</label>
+        <input type="text" id="nombre" required>
+      </div>
+      <div class="form-group">
+        <label for="foto">Foto del artículo (URL):</label>
+        <input type="url" id="foto">
+      </div>
+      <div class="form-group">
+        <label for="descripcion">Descripción:</label>
+        <textarea id="descripcion" rows="3"></textarea>
+      </div>
+      <div class="form-group">
+        <label for="cantidad">Cantidad en el almacén:</label>
+        <input type="number" id="cantidad" required>
+      </div>
+      <div class="form-group">
+        <label for="precio">Precio (RD):</label>
+        <input type="number" id="precio" step="0.01" required>
+      </div>
+      <button type="submit">Guardar</button>
+    </form>
+
+    <!-- area de listado y orden -->
+    <div class="d-flex justify-content-between align-items-center mt-5">
+      <h2>Catálogo de productos</h2>
+      <div class="d-flex align-items-center gap-3">
+        <div>
+          <label for="ordenar">Ordenar por: </label>
+          <select id="ordenar">
+            <option value="nombre">Nombre</option>
+            <option value="precio">Precio</option>
+            <option value="cantidad">Cantidad</option>
+          </select>
+        </div>
+        <button id="btn-pdf" class="btn btn-danger">📄 Exportar PDF</button>
+      </div>
+    </div>
+
+    <div id="lista-articulos" class="mt-4"></div>
+  </div>
+
+  <!-- area de scripts -->
+  <script src="/script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://raw.githack.com/eKoopmans/html2pdf/master/dist/html2pdf.bundle.js"></script>
+</body>
+</html>
